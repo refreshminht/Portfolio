@@ -1,8 +1,29 @@
-# aaru Technical
+## Setup
+### Requirements
+Python 3.9 or higher.
+
+**Install dependencies**
+pip install requests pydantic sentence-transformers numpy or just pip install -r requirements.txt
+
+IN ORDER TO RUN SOLVER: 
+Install Ollama from https://ollama.com then pull the model: 
+ollama pull qwen2.5:7b
+
+Make sure Ollama is running before using the solver.
+
+## Running the Solver
+python solver.py
+
+When prompted, enter 16 comma-separated words in the terminal: 
+
+example: HAIL, RAIN, SLEET, SNOW, BUCKS, HEAT, JAZZ, NETS, OPTION, RETURN, SHIFT, TAB, KAYAK, LEVEL, MOM, RACECAR
+
+Note: the first run will automatically download the BERT model 
+(all-MiniLM-L6-v2, ~80MB). Internet connection required for first run only.
 
 ## Overview
-    This is a solver that takes 16 words and categorizes them into 4 groups. It uses a hybrid approach that combines
-    rule-based heuristics, BERT semantic embeddings, and the Qwen2.57-B LLM. 
+This is a solver that takes 16 words and categorizes them into 4 groups. It uses a hybrid approach that combines
+rule-based heuristics, BERT semantic embeddings, and the Qwen2.57-B LLM. 
 
 **Pass 1: Heuristics:** 
 I first started with a heuristics to try to capture nuances an LLM may not be able to solve like word similar pre-fixes, word count as well as using the fast, determinisitc obvious categories like colors/animals/NFL teams so that we can capture these easy groups first in the chance the LLM does not capture it (sometimes it can be unreliable). If a group is found with high confidence it gets locked in immediately and those words are removed from the pool. This prevents the model from wasting time on easy categories, as well as prevents the future risk for the BERT/Qwen from misclassifying these easier categories. 
@@ -36,28 +57,6 @@ similar to how humans lock in a wrong answer. A future improvement would be
 to simulate the human re-evaluation process: propose groups, score the full 
 picture globally with BERT, then revise weak groups before committing rather 
 than locking in greedily.
-
-## Setup
-### Requirements
-Python 3.9 or higher.
-
-**Install dependencies**
-pip install requests pydantic sentence-transformers numpy or just run requirements.txt
-
-Install Ollama from https://ollama.com then pull the model: 
-ollama pull qwen2.5:7b
-
-Make sure Ollama is running before using the solver.
-
-## Running the Solver
-python solver.py
-
-When prompted, enter 16 comma-separated words in the terminal: 
-
-example: HAIL, RAIN, SLEET, SNOW, BUCKS, HEAT, JAZZ, NETS, OPTION, RETURN, SHIFT, TAB, KAYAK, LEVEL, MOM, RACECAR
-
-Note: the first run will automatically download the BERT model 
-(all-MiniLM-L6-v2, ~80MB). Internet connection required for first run only.
 
 ## Running the Evaluator
 python evaluate.py
